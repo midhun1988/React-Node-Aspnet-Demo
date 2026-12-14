@@ -4,6 +4,7 @@ import './App.css';
 
 import CategoryList from './CategoryList';
 import ModelList from './ModelList';
+import SupplierList from './SupplierList';
 
 function App() {
     const [activePage, setActivePage] = useState('categories');
@@ -17,9 +18,15 @@ function App() {
                 <button type="button" onClick={() => setActivePage('models')}>
                     Models
                 </button>
+                {' '}
+                <button type="button" onClick={() => setActivePage('suppliers')}>
+                    Suppliers
+                </button>
             </nav>
 
-            {activePage === 'categories' ? <CategoryList /> : <ModelList />}
+            {activePage === 'categories' && <CategoryList />}
+            {activePage === 'models' && <ModelList />}
+            {activePage === 'suppliers' && <SupplierList />}
         </div>
     );
 }

@@ -56,6 +56,11 @@ export default defineConfig({
             '^/weatherforecast': {
                 target,
                 secure: false
+            },
+
+            '^/node-api': {
+                target: 'http://localhost:3000',
+                secure: false
             }
         },
         port: parseInt(env.DEV_SERVER_PORT || '49735'),
