@@ -1,11 +1,231 @@
-﻿#root {
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 2rem;
-    text-align: center;
+﻿.App {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-th, td {
-    padding-left: 1rem;
-    padding-right: 1rem;
+.app-header {
+    background: linear-gradient(135deg, #12355b, #176b87);
+    color: white;
+    padding: 2rem 1.5rem;
+}
+
+.header-content,
+.app-content,
+.app-footer {
+    width: min(1400px, calc(100% - 3rem));
+    margin: 0 auto;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.eyebrow {
+    margin: 0 0 0.35rem;
+    color: #a7e8f2;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.app-header h1 {
+    margin: 0;
+    color: white;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.api-status {
+    padding: 0.55rem 0.85rem;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    color: #e1fbff;
+    font-size: 0.85rem;
+}
+
+.app-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem max(1.5rem, calc((100% - 1400px) / 2));
+    background: white;
+    border-bottom: 1px solid #dce5ec;
+    box-shadow: 0 2px 8px rgba(18, 53, 91, 0.08);
+}
+
+.app-nav button,
+button {
+    border: 1px solid #b8cbd8;
+    border-radius: 0.45rem;
+    padding: 0.6rem 1rem;
+    background: white;
+    color: #17324d;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.app-nav button:hover,
+button:hover {
+    border-color: #176b87;
+    background: #eaf8fb;
+}
+
+.app-nav button.active {
+    background: #176b87;
+    border-color: #176b87;
+    color: white;
+}
+
+.app-content {
+    flex: 1;
+    padding: 2rem 0 3rem;
+}
+
+.app-content h1 {
+    margin-top: 0;
+    color: #12355b;
+    font-size: 2rem;
+}
+
+.app-content h2 {
+    color: #176b87;
+    font-size: 1.25rem;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+    background: white;
+    border: 1px solid #dce5ec;
+    border-radius: 0.75rem;
+    box-shadow: 0 3px 12px rgba(18, 53, 91, 0.06);
+}
+
+form h2 {
+    flex-basis: 100%;
+    margin: 0;
+}
+
+label {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    color: #40566b;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input,
+textarea,
+select {
+    min-width: 145px;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid #b8cbd8;
+    border-radius: 0.4rem;
+    background: #fbfdff;
+    color: #17324d;
+    font: inherit;
+}
+
+textarea {
+    min-height: 2.5rem;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 3px solid #b9edf3;
+    border-color: #176b87;
+}
+
+button[type="submit"] {
+    background: #176b87;
+    border-color: #176b87;
+    color: white;
+}
+
+table {
+    width: 100%;
+    overflow: hidden;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 3px 12px rgba(18, 53, 91, 0.06);
+    font-size: 0.92rem;
+}
+
+th,
+td {
+    padding: 0.75rem 0.85rem;
+    border-bottom: 1px solid #dce5ec;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #eaf3f7;
+    color: #12355b;
+    white-space: nowrap;
+}
+
+tr:hover td {
+    background: #f5fbfd;
+}
+
+.app-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    color: #607789;
+    font-size: 0.85rem;
+}
+
+.app-footer p {
+    margin: 0;
+}
+
+@media (max-width: 700px) {
+    .header-content,
+    .app-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .header-content,
+    .app-content,
+    .app-footer {
+        width: min(100% - 2rem, 1400px);
+    }
+
+    .app-nav {
+        padding: 0.75rem 1rem;
+    }
+
+    .app-content {
+        overflow-x: auto;
+        padding-top: 1.5rem;
+    }
+
+    form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    label,
+    input,
+    textarea,
+    select {
+        width: 100%;
+        box-sizing: border-box;
+    }
 }
