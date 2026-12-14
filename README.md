@@ -53,7 +53,7 @@ Configure `InventoryConnection` for the SQL Server database. Avoid keeping real 
 
 ```bash
 dotnet user-secrets init --project MyReactApp.Server
- dotnet user-secrets set "ConnectionStrings:InventoryConnection" "Server=localhost;Database=dbInventory;User Id=YOUR_USER;Password=YOUR_PASSWORD;TrustServerCertificate=True" --project MyReactApp.Server
+dotnet user-secrets set "ConnectionStrings:InventoryConnection" "Server=localhost;Database=dbInventory;User Id=YOUR_USER;Password=YOUR_PASSWORD;TrustServerCertificate=True" --project MyReactApp.Server
 ```
 
 The category and model APIs use the `InventoryConnection` setting.
@@ -90,7 +90,7 @@ To run the services manually:
 
 ```bash
 # ASP.NET Core API
- dotnet run --project MyReactApp.Server
+dotnet run --project MyReactApp.Server
 
 # Node.js supplier API
 cd MyReactApp.Node
