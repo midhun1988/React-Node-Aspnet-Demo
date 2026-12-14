@@ -4,6 +4,8 @@ MyReactApp is a full-stack inventory management demo for maintaining categories,
 
 ## About
 
+> This is a sample project created for learning purposes and for becoming familiar with React, Node.js, and ASP.NET Core Web API.
+
 The application provides a browser-based interface for:
 
 - Creating, searching, editing, and deleting inventory categories
