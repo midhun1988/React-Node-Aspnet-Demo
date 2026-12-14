@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Pagination from './Pagination';
 
 const emptyForm = { mdlCode: '', mdlDesc: '' };
 
@@ -9,6 +10,8 @@ const ModelList = () => {
     const [form, setForm] = useState(emptyForm);
     const [editingMdlCode, setEditingMdlCode] = useState(null);
     const [searchText, setSearchText] = useState('');
+    const [currentPage, setCurrentPage] = useState(1);
+    const pageSize = 10;
 
     useEffect(() => {
         fetch('api/model')
@@ -85,6 +88,12 @@ const ModelList = () => {
         return String(model.mdlCode).includes(searchValue)
             || model.mdlDesc.toLowerCase().includes(searchValue);
     });
+    const totalPages = Math.max(1, Math.ceil(filteredModels.length / pageSize));
+    const page = Math.min(currentPage, totalPages);
+    const visibleModels = filteredModels.slice(
+        (page - 1) * pageSize,
+        page * pageSize
+    );
 
     const handleEdit = model => {
         setForm({
@@ -135,7 +144,10 @@ const ModelList = () => {
                 <input
                     type="search"
                     value={searchText}
-                    onChange={event => setSearchText(event.target.value)}
+                    onChange={event => {
+                        setSearchText(event.target.value);
+                        setCurrentPage(1);
+                    }}
                     placeholder="Code or description"
                 />
             </label>
@@ -180,7 +192,7 @@ const ModelList = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {filteredModels.map(model => (
+                    {visibleModels.map(model => (
                         <tr key={model.mdlCode}>
                             <td>{model.mdlCode}</td>
                             <td>{model.mdlDesc}</td>
@@ -196,6 +208,13 @@ const ModelList = () => {
                     ))}
                 </tbody>
             </table>
+            <Pagination
+                currentPage={page}
+                totalPages={totalPages}
+                totalItems={filteredModels.length}
+                pageSize={pageSize}
+                onPageChange={setCurrentPage}
+            />
         </div>
     );
 };

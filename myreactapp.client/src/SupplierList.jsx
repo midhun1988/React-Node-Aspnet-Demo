@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Pagination from './Pagination';
 
 const emptyForm = {
     SuppCode: '',
@@ -18,6 +19,8 @@ const SupplierList = () => {
     const [searchText, setSearchText] = useState('');
     const [form, setForm] = useState(emptyForm);
     const [editingSuppCode, setEditingSuppCode] = useState(null);
+    const [currentPage, setCurrentPage] = useState(1);
+    const pageSize = 10;
 
     useEffect(() => {
         fetch('/node-api/suppliers')
@@ -136,6 +139,12 @@ const SupplierList = () => {
         return Object.values(supplier).some(value =>
             String(value ?? '').toLowerCase().includes(searchValue));
     });
+    const totalPages = Math.max(1, Math.ceil(filteredSuppliers.length / pageSize));
+    const page = Math.min(currentPage, totalPages);
+    const visibleSuppliers = filteredSuppliers.slice(
+        (page - 1) * pageSize,
+        page * pageSize
+    );
 
     if (loading) return <p>Loading suppliers...</p>;
 
@@ -199,7 +208,10 @@ const SupplierList = () => {
                     <input
                         type="search"
                         value={searchText}
-                        onChange={event => setSearchText(event.target.value)}
+                        onChange={event => {
+                            setSearchText(event.target.value);
+                            setCurrentPage(1);
+                        }}
                         placeholder="Search supplier details"
                     />
                 </label>
@@ -220,7 +232,7 @@ const SupplierList = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {filteredSuppliers.map(supplier => (
+                    {visibleSuppliers.map(supplier => (
                         <tr key={supplier.SuppCode}>
                             <td>{supplier.SuppCode}</td>
                             <td>{supplier.Name}</td>
@@ -242,6 +254,13 @@ const SupplierList = () => {
                     ))}
                 </tbody>
             </table>
+            <Pagination
+                currentPage={page}
+                totalPages={totalPages}
+                totalItems={filteredSuppliers.length}
+                pageSize={pageSize}
+                onPageChange={setCurrentPage}
+            />
         </div>
     );
 };

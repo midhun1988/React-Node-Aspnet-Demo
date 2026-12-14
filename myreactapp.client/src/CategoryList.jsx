@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Pagination from './Pagination';
 
 const CategoryList = () => {
     const [categories, setCategories] = useState([]);
@@ -7,6 +8,8 @@ const CategoryList = () => {
     const [form, setForm] = useState({ catCode: '', descript: '', seq: '' });
     const [editingCatCode, setEditingCatCode] = useState(null);
     const [searchText, setSearchText] = useState('');
+    const [currentPage, setCurrentPage] = useState(1);
+    const pageSize = 10;
 
     useEffect(() => {
         fetch('api/category')
@@ -85,6 +88,12 @@ const CategoryList = () => {
             || category.descript.toLowerCase().includes(searchValue)
             || String(category.seq).includes(searchValue);
     });
+    const totalPages = Math.max(1, Math.ceil(filteredCategories.length / pageSize));
+    const page = Math.min(currentPage, totalPages);
+    const visibleCategories = filteredCategories.slice(
+        (page - 1) * pageSize,
+        page * pageSize
+    );
 
     const handleEdit = category => {
         setForm({
@@ -136,7 +145,10 @@ const CategoryList = () => {
                 <input
                     type="search"
                     value={searchText}
-                    onChange={event => setSearchText(event.target.value)}
+                    onChange={event => {
+                        setSearchText(event.target.value);
+                        setCurrentPage(1);
+                    }}
                     placeholder="Code, description or sequence"
                 />
             </label>
@@ -190,7 +202,7 @@ const CategoryList = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {filteredCategories.map(category => (
+                    {visibleCategories.map(category => (
                         <tr key={category.catCode}>
                             <td>{category.catCode}</td>
                             <td>{category.descript}</td>
@@ -207,6 +219,13 @@ const CategoryList = () => {
                     ))}
                 </tbody>
             </table>
+            <Pagination
+                currentPage={page}
+                totalPages={totalPages}
+                totalItems={filteredCategories.length}
+                pageSize={pageSize}
+                onPageChange={setCurrentPage}
+            />
         </div>
     );
 };

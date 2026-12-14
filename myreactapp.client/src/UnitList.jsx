@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import Pagination from './Pagination';
 
 const emptyForm = {
     UnitCode: '',
@@ -26,6 +27,8 @@ const UnitList = () => {
     const [searchText, setSearchText] = useState('');
     const [form, setForm] = useState(emptyForm);
     const [editingUnitCode, setEditingUnitCode] = useState(null);
+    const [currentPage, setCurrentPage] = useState(1);
+    const pageSize = 10;
 
     useEffect(() => {
         fetch('/node-api/units')
@@ -158,6 +161,12 @@ const UnitList = () => {
         return Object.values(unit).some(value =>
             String(value ?? '').toLowerCase().includes(searchValue));
     });
+    const totalPages = Math.max(1, Math.ceil(filteredUnits.length / pageSize));
+    const page = Math.min(currentPage, totalPages);
+    const visibleUnits = filteredUnits.slice(
+        (page - 1) * pageSize,
+        page * pageSize
+    );
 
     if (loading) return <p>Loading units...</p>;
 
@@ -245,7 +254,10 @@ const UnitList = () => {
                     <input
                         type="search"
                         value={searchText}
-                        onChange={event => setSearchText(event.target.value)}
+                        onChange={event => {
+                            setSearchText(event.target.value);
+                            setCurrentPage(1);
+                        }}
                         placeholder="Search unit details"
                     />
                 </label>
@@ -272,7 +284,7 @@ const UnitList = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    {filteredUnits.map(unit => (
+                    {visibleUnits.map(unit => (
                         <tr key={unit.UnitCode}>
                             <td>{unit.UnitCode}</td>
                             <td>{unit.SerialNo}</td>
@@ -300,6 +312,13 @@ const UnitList = () => {
                     ))}
                 </tbody>
             </table>
+            <Pagination
+                currentPage={page}
+                totalPages={totalPages}
+                totalItems={filteredUnits.length}
+                pageSize={pageSize}
+                onPageChange={setCurrentPage}
+            />
         </div>
     );
 };

@@ -154,6 +154,21 @@ button[type="submit"] {
     color: white;
 }
 
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    color: #607789;
+    font-size: 0.9rem;
+}
+
+.pagination button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
 table {
     width: 100%;
     overflow: hidden;
@@ -218,6 +233,11 @@ tr:hover td {
 
     form {
         align-items: stretch;
+        flex-direction: column;
+    }
+
+    .pagination {
+        align-items: flex-start;
         flex-direction: column;
     }
 
