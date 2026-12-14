@@ -1,12 +1,17 @@
-for server - (open power shell)
+Server 
 -----------------------------------------
 
-dotnet run --project .\MyReactApp.Server --launch-profile https
+(Asp.net Core API) -   dotnet run --project .\MyReactApp.Server --launch-profile https
+
+
+(Node.js)  -  cd MyReactApp.Node
+
+npm run dev
 
 
 ---------------------------------------------
-for client  - (open power shell)
--------------------------------------------
+Client  
+---------------------------------------------
 
 cd .\myreactapp.client
 

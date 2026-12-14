@@ -1,11 +1,22 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.36811.4 d17.14
+VisualStudioVersion = 17.14.36811.4
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "myreactapp.client", "myreactapp.client\myreactapp.client.esproj", "{8AF2D245-EA3A-7050-D1AC-7692AA547129}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MyReactApp.Server", "MyReactApp.Server\MyReactApp.Server.csproj", "{7E4FC263-399E-4FAE-B4F8-DD892748C4E7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MyReactApp.Node", "MyReactApp.Node", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		MyReactApp.Node\.env = MyReactApp.Node\.env
+		MyReactApp.Node\.env.example = MyReactApp.Node\.env.example
+		MyReactApp.Node\.gitignore = MyReactApp.Node\.gitignore
+		MyReactApp.Node\db.js = MyReactApp.Node\db.js
+		MyReactApp.Node\package-lock.json = MyReactApp.Node\package-lock.json
+		MyReactApp.Node\package.json = MyReactApp.Node\package.json
+		MyReactApp.Node\server.js = MyReactApp.Node\server.js
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
