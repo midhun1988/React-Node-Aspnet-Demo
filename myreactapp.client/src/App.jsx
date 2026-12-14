@@ -1,12 +1,25 @@
 //import { useEffect, useState } from 'react';
-//import './App.css';
+import { useState } from 'react';
+import './App.css';
 
-import MachineList from './MachineList';
+import CategoryList from './CategoryList';
+import ModelList from './ModelList';
 
 function App() {
+    const [activePage, setActivePage] = useState('categories');
+
     return (
         <div className="App">
-            <MachineList />
+            <nav>
+                <button type="button" onClick={() => setActivePage('categories')}>
+                    Categories
+                </button>{' '}
+                <button type="button" onClick={() => setActivePage('models')}>
+                    Models
+                </button>
+            </nav>
+
+            {activePage === 'categories' ? <CategoryList /> : <ModelList />}
         </div>
     );
 }

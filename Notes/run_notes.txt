@@ -1,0 +1,15 @@
+for server - (open power shell)
+-----------------------------------------
+
+dotnet run --project .\MyReactApp.Server --launch-profile https
+
+
+---------------------------------------------
+for client  - (open power shell)
+-------------------------------------------
+
+cd .\myreactapp.client
+
+npm run dev
+
+
