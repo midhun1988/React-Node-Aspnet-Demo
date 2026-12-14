@@ -1,6 +1,6 @@
 # MyReactApp
 
-MyReactApp is a full-stack inventory management demo for maintaining categories, models, and suppliers. It combines a React/Vite client with ASP.NET Core and Express APIs backed by Microsoft SQL Server.
+MyReactApp is a full-stack inventory management demo for maintaining categories, models, suppliers, and units. It combines a React/Vite client with ASP.NET Core and Express APIs backed by Microsoft SQL Server.
 
 ## About
 
@@ -11,8 +11,17 @@ The application provides a browser-based interface for:
 - Creating, searching, editing, and deleting inventory categories
 - Creating, searching, editing, and deleting inventory models
 - Creating, searching, editing, and deleting supplier records
+- Creating, searching, editing, and deleting inventory unit records
 
 The project demonstrates how a React frontend can work with multiple backend services while sharing one SQL Server inventory database.
+
+## Recent Modifications
+
+- Added a Units management page for inventory unit records.
+- Added unit create, search, edit, and delete operations.
+- Updated the application layout with a header, navigation tabs, active-page styles, and footer.
+- Added a responsive presentation for forms, tables, and navigation on smaller screens.
+- Removed the unused starter weather forecast code and updated the global styling.
 
 ## Tech Stack
 
@@ -28,7 +37,7 @@ The project demonstrates how a React frontend can work with multiple backend ser
 MyReactApp/
 ├── myreactapp.client/       # React and Vite frontend
 ├── MyReactApp.Server/       # ASP.NET Core API for categories and models
-├── MyReactApp.Node/         # Express API for supplier records
+├── MyReactApp.Node/         # Express API for supplier and unit records
 ├── MyReactApp.sln           # Visual Studio solution
 └── README.md
 ```
@@ -45,7 +54,7 @@ The database is expected to contain:
 
 - `tblCategory` in the configured inventory database
 - `tblModel` in `dbInventory.dbo`
-- Supplier data used by `MyReactApp.Node`
+- Supplier and unit data used by `MyReactApp.Node`
 
 ## Configuration
 
@@ -60,7 +69,7 @@ dotnet user-secrets set "ConnectionStrings:InventoryConnection" "Server=localhos
 
 The category and model APIs use the `InventoryConnection` setting.
 
-### Node.js Supplier API
+### Node.js Supplier and Unit API
 
 Create a local environment file:
 
@@ -94,7 +103,7 @@ To run the services manually:
 # ASP.NET Core API
 dotnet run --project MyReactApp.Server
 
-# Node.js supplier API
+# Node.js supplier and unit API
 cd MyReactApp.Node
 npm run dev
 
@@ -134,4 +143,14 @@ GET    /node-api/suppliers/{suppCode}
 POST   /node-api/suppliers
 PUT    /node-api/suppliers/{suppCode}
 DELETE /node-api/suppliers/{suppCode}
+```
+
+### Units
+
+```text
+GET    /node-api/units
+GET    /node-api/units/{unitCode}
+POST   /node-api/units
+PUT    /node-api/units/{unitCode}
+DELETE /node-api/units/{unitCode}
 ```
