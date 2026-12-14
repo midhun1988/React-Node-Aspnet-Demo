@@ -1,6 +1,3 @@
-# MyReactApp
-
-MyReactApp is a full-stack inventory management demo for maintaining categories, models, suppliers, and units. It combines a React/Vite client with ASP.NET Core and Express APIs backed by Microsoft SQL Server.
 
 ## About
 
@@ -15,13 +12,6 @@ The application provides a browser-based interface for:
 
 The project demonstrates how a React frontend can work with multiple backend services while sharing one SQL Server inventory database.
 
-## Recent Modifications
-
-- Added a Units management page for inventory unit records.
-- Added unit create, search, edit, and delete operations.
-- Updated the application layout with a header, navigation tabs, active-page styles, and footer.
-- Added a responsive presentation for forms, tables, and navigation on smaller screens.
-- Removed the unused starter weather forecast code and updated the global styling.
 
 ## Tech Stack
 
